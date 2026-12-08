@@ -277,6 +277,27 @@ footer{padding:36px 0;border-top:1px solid var(--bd)}
 .partners-section .partners--supporting{margin-top:48px}
 .guidebook{padding:120px 0;text-align:center;position:relative}
 .guidebook::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 50% 70%,rgba(111,0,128,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 40% 60%,rgba(43,57,120,.06) 0%,transparent 60%);pointer-events:none}
+.next-edition{padding:120px 0;text-align:center;position:relative}
+.next-edition-inner{max-width:640px;margin:0 auto;position:relative}
+.next-edition .body-text{margin-bottom:36px}
+.ne-form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.ne-form input[type=email]{flex:1 1 260px;min-width:0;padding:15px 18px;font-family:var(--f);font-size:15px;color:var(--t);background:var(--bgc);border:1px solid var(--bl);outline:none;transition:border-color .3s ease}
+.ne-form input[type=email]:focus{border-color:var(--al)}
+.ne-form input[type=email]::placeholder{color:var(--tm)}
+.ne-form input[type=text]{flex:1 1 260px;min-width:0;padding:15px 18px;font-family:var(--f);font-size:15px;color:var(--t);background:var(--bgc);border:1px solid var(--bl);outline:none;transition:border-color .3s ease}
+.ne-form input[type=text]:focus{border-color:var(--al)}
+.ne-form input[type=text]::placeholder{color:var(--tm)}
+.ne-check{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.5;color:var(--ts);cursor:pointer}
+.ne-check input{margin-top:3px;accent-color:var(--al)}
+.ne-ts{flex:1 1 100%;display:flex;justify-content:center}
+.ne-ts:empty{display:none}
+.ne-form .btn{flex:1 1 100%;justify-content:center}
+.ne-form .btn[disabled]{opacity:.6;cursor:wait}
+.ne-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.ne-consent{max-width:520px;margin:16px auto 0;font-size:12px;line-height:1.6;color:var(--tm)}
+.ne-consent a{color:var(--ts)}
+.ne-msg{min-height:22px;margin-top:16px;font-size:14px;color:var(--ts)}
+.ne-msg.ok{color:#7fd6a4}.ne-msg.err{color:#f08a8a}
 .guidebook-inner{max-width:720px;margin:0 auto;position:relative}
 .guidebook .body-text{margin-bottom:40px}
 .guidebook .body-text strong{color:var(--t);font-weight:700}
@@ -289,9 +310,7 @@ footer{padding:36px 0;border-top:1px solid var(--bd)}
 </head>
 <body>
 
-<!-- TODO: replace the two placeholder links used across this page:
-     #TODO-JOIN-URL       → "Join the next edition" sign-up
-     #TODO-GUIDEBOOK-URL  → investor guidebook / Poland's Deep Tech Guidebook -->
+<!-- TODO: set #TODO-PRIVACY-URL (next-edition form) -->
 
 <!-- NAV -->
 <nav class="nav">
@@ -301,8 +320,8 @@ footer{padding:36px 0;border-top:1px solid var(--bd)}
       <svg viewBox="140 430 1640 230" xmlns="http://www.w3.org/2000/svg" style="height:18px;width:auto;display:block"><g fill="#eeedf2"><polygon points="1599.3,443.4 1599.3,490.1 1653.2,490.1 1653.2,639.1 1706.1,639.1 1706.1,490.1 1760,490.1 1760,443.4"/><path d="M1481.9,443.4l-68.5,195.6h55.6l9.5-29.3h75.5l9.5,29.3h55.6l-68.5-195.6H1481.9z M1490.9,570.9l24-74.3h2.8l24,74.3H1490.9z"/><polygon points="1318,561.4 1395.7,561.4 1395.7,520.3 1318,520.3 1318,489.3 1404.1,489.3 1404.1,443.4 1265.2,443.4 1265.2,639.1 1406.9,639.1 1406.9,593.2 1318,593.2"/><path d="M1206.9,531.5c17.3-5.9,27.4-16.2,27.4-38.3c0-30.5-21.2-49.7-66.5-49.7h-83v195.6h87.8c53.9,0,75.7-27.1,75.7-58.1C1248.3,558.3,1237.4,539.9,1206.9,531.5z M1137.6,487.6h28.5c5.3,0,15.1,2.8,15.1,16.2c0,14-9.8,17.3-15.1,17.3h-28.5V487.6z M1170.6,594.6h-33v-41.4h33c19,0,22.9,11.2,22.9,21.5C1193.5,584,1189.6,594.6,1170.6,594.6z"/><path d="M1010.3,567c20.1-10.6,53.1-26.3,53.1-67.4c0-34.9-23.8-58.7-71-58.7c-53.1,0-71.6,30.5-71.6,64.8v6.1h50V508c0-18.7,10.9-23.5,20.7-23.5c6.7,0,21,0.8,20.1,18.4c-0.6,19.6-19.6,25.7-44.2,39.4c-42.2,24-49.5,50.6-49.5,86.6v10.1h143.7v-42.5h-84.1v-0.3C977.6,589.6,983.8,582.1,1010.3,567z"/><path d="M814.1,443.4h-80.5v195.6h80.5c60.4,0,92.5-34.9,92.5-97.8C906.6,478.4,874.5,443.4,814.1,443.4z M808.5,593.2h-22.1v-104h22.1c34.4,0,43.9,14.3,43.9,52C852.4,578.7,842.9,593.2,808.5,593.2z"/><path d="M714.7,511.6c0-38.9-22.6-68.2-78.3-68.2h-83.6v195.6h52.8v-59.3h26l32.7,59.3h52.3l-38-66C704.4,561.7,714.7,538.2,714.7,511.6z M634.8,534h-29.1v-44.7h29.1c18.2,0,25.2,9.8,25.2,22.4C659.9,524.2,652.9,534,634.8,534z"/><path d="M405.4,443.4l-68.5,195.6h55.6l9.5-29.3h75.5l9.5,29.3h55.6l-68.5-195.6H405.4z M414.4,570.9l24-74.3h2.8l24,74.3H414.4z"/><polygon points="274,518.3 212.8,518.3 212.8,443.4 160,443.4 160,639.1 212.8,639.1 212.8,562.2 274,562.2 274,639.1 326.9,639.1 326.9,443.4 274,443.4"/></g></svg>
     </a>
     <div class="nav-right">
-      <a href="#TODO-GUIDEBOOK-URL" target="_blank" rel="noopener" class="nav-cta"><span class="nc-long">Investor </span>Guidebook</a>
-      <a href="#TODO-JOIN-URL" target="_blank" rel="noopener" class="nav-cta nav-cta--alt">Join<span class="nc-long"> the next edition</span></a>
+      <a href="https://guidebook.hard2beat.vc" target="_blank" rel="noopener" class="nav-cta"><span class="nc-long">Investor </span>Guidebook</a>
+      <a href="#next-edition" class="nav-cta nav-cta--alt">Join<span class="nc-long"> the next edition</span></a>
     </div>
   </div>
 </nav>
@@ -334,8 +353,8 @@ footer{padding:36px 0;border-top:1px solid var(--bd)}
     </div>
     <p class="hero-next">The next edition is coming. <span class="hl">Be the first to&nbsp;know.</span></p>
     <div class="cta-btns">
-      <a href="#TODO-JOIN-URL" target="_blank" rel="noopener" class="btn btn-accent">Join the next edition →</a>
-      <a href="#TODO-GUIDEBOOK-URL" target="_blank" rel="noopener" class="btn btn-guide">Investor guidebook →</a>
+      <a href="#next-edition" class="btn btn-accent">Join the next edition →</a>
+      <a href="https://guidebook.hard2beat.vc" target="_blank" rel="noopener" class="btn btn-guide">Investor guidebook →</a>
     </div>
   </div>
 </section>
@@ -734,8 +753,35 @@ footer{padding:36px 0;border-top:1px solid var(--bd)}
         <p><strong>Poland&rsquo;s Deep Tech Guidebook</strong> is the essential guide to Poland&rsquo;s emerging deep-tech ecosystem: its companies, capital, research base and the sectors with the strongest investment&nbsp;potential.</p>
       </div>
       <div class="cta-btns">
-      <a href="#TODO-GUIDEBOOK-URL" target="_blank" rel="noopener" class="btn btn-accent">See our investor guidebook →</a>
+      <a href="https://guidebook.hard2beat.vc" target="_blank" rel="noopener" class="btn btn-accent">See our investor guidebook →</a>
     </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JOIN THE NEXT EDITION -->
+<section class="next-edition" id="next-edition">
+  <div class="container">
+    <div class="next-edition-inner reveal">
+      <div class="label-sm">THE MOAT 2027</div>
+      <h2 class="heading-lg">Join the <span class="hl">next&nbsp;edition</span></h2>
+      <div class="body-text">
+        <p>Leave your name and email and we&rsquo;ll let you know when we open the 2027 edition of THE&nbsp;MOAT.</p>
+      </div>
+      <form class="ne-form" id="ne-form" novalidate>
+        <label for="ne-name" class="ne-hp">Name</label>
+        <input type="text" id="ne-name" name="name" placeholder="Your name" autocomplete="name" maxlength="120" required>
+        <label for="ne-email" class="ne-hp">Email</label>
+        <input type="email" id="ne-email" name="email" placeholder="your@email.com" autocomplete="email" maxlength="254" required>
+        <div class="ne-hp" aria-hidden="true"><label for="ne-website">Website</label><input type="text" id="ne-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="ne-check"><input type="checkbox" name="newsletter" id="ne-newsletter"> <span>Optional: also send me the Hard2beat newsletter on Polish deep tech.</span></label>
+        <div class="ne-ts cf-turnstile" id="ne-turnstile"></div>
+        <button type="submit" class="btn btn-accent">Notify me about 2027 →</button>
+      </form>
+      <p class="ne-consent">We&rsquo;ll use your email only to let you know about the 2027 edition of THE&nbsp;MOAT (and to send the newsletter, if you tick the box). Your details are stored in Airtable. Unsubscribe anytime. See our <a href="#TODO-PRIVACY-URL" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <div class="ne-msg" id="ne-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -762,6 +808,48 @@ document.addEventListener('DOMContentLoaded',()=>{
   const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 });
+</script>
+<script>
+/* JOIN THE NEXT EDITION — posts same-origin to /api/signup (Cloudflare Worker themoat-api, see worker/),
+   which holds the Airtable webhook URL. No Airtable credentials in this file.
+   TURNSTILE_SITE_KEY is public (widget "themoat.hard2beat.vc next-edition form"). */
+var NE_CONFIG = { ENDPOINT: '/api/signup', TURNSTILE_SITE_KEY: '0x4AAAAAAGmHsV9MMik_gHhS' };
+var neTsId = null;
+function neTurnstileReady(){
+  if (NE_CONFIG.TURNSTILE_SITE_KEY && window.turnstile) {
+    neTsId = turnstile.render('#ne-turnstile', { sitekey: NE_CONFIG.TURNSTILE_SITE_KEY, theme: 'dark' });
+  }
+}
+(function(){
+  var f=document.getElementById('ne-form'); if(!f) return;
+  if (NE_CONFIG.TURNSTILE_SITE_KEY) {
+    var sc=document.createElement('script');
+    sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=neTurnstileReady';
+    sc.async=true; sc.defer=true; document.head.appendChild(sc);
+  }
+  var msg=document.getElementById('ne-msg'), btn=f.querySelector('button');
+  var re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function say(t,c){msg.textContent=t;msg.className='ne-msg'+(c?' '+c:'');}
+  function resetTs(){ if(window.turnstile && neTsId!==null) turnstile.reset(neTsId); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.elements['name'].value.trim(), email=f.email.value.trim().toLowerCase();
+    if(f.website.value){say('Thanks! We’ll let you know about THE MOAT 2027.','ok');f.reset();return;}
+    if(!name){say('Please enter your name.','err');return;}
+    if(!re.test(email)||email.length>254){say('Please enter a valid email address.','err');return;}
+    var token = (window.turnstile && neTsId!==null) ? turnstile.getResponse(neTsId) : '';
+    if(NE_CONFIG.TURNSTILE_SITE_KEY && !token){say('Please complete the security check.','err');return;}
+    btn.disabled=true;say('Sending…');
+    fetch(NE_CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,email:email,newsletter:f.newsletter.checked,website:f.website.value,
+        source:'themoat-next-edition',turnstileToken:token})})
+    .then(function(r){ if(!r.ok) throw r.status;
+      say('Thanks! We’ll let you know about THE MOAT 2027.','ok'); f.reset(); resetTs(); })
+    .catch(function(st){ resetTs();
+      say(st===422?'Please check your name and email.':st===403?'Security check failed. Please try again.':'Something went wrong. Please try again in a moment.','err'); })
+    .then(function(){btn.disabled=false;});
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,2 +1,8 @@
 .DS_Store
 .claude/launch.json
+.dev.vars
+.env*
+.wrangler/
+node_modules/
+.claude/settings.local.json
+_to_delete/

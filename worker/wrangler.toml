@@ -1,0 +1,15 @@
+name = "themoat-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "themoat.hard2beat.vc/api/*", zone_name = "hard2beat.vc" }]
+
+[vars]
+ALLOWED_ORIGINS = "https://themoat.hard2beat.vc"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }
+
+# Secrets (wrangler secret put …): AIRTABLE_WEBHOOK_URL, TURNSTILE_SECRET_KEY
