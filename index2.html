@@ -841,7 +841,7 @@ function neTurnstileReady(){
     btn.disabled=true;say('Sending…');
     fetch(NE_CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name:name,email:email,newsletter:f.newsletter.checked,website:f.website.value,
-        source:'themoat-next-edition',turnstileToken:token})})
+        source:'themoat-2027-notify',turnstileToken:token})})
     .then(function(r){ if(!r.ok) throw r.status;
       say('Thanks! We’ll let you know about THE MOAT 2027.','ok'); f.reset(); resetTs(); })
     .catch(function(st){ resetTs();

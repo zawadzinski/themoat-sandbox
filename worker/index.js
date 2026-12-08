@@ -1,11 +1,11 @@
 // Cloudflare Worker "themoat-api" on themoat.hard2beat.vc/api/*  (the page itself stays on GitHub Pages).
 // Mirrors guidebook-api. POST /api/signup:
 //   content-type -> origin -> JSON -> honeypot -> validation -> rate limit -> Turnstile -> Airtable (automation webhook).
-// Airtable: automation "TheMoat27 Signups: website signup" (webhook trigger -> create row). No Airtable token needed;
-// the webhook URL can only add a row to TheMoat27 Signups and lives only in the Worker secret AIRTABLE_WEBHOOK_URL.
+// Airtable: automation "Web Leads: THE MOAT 2027 signup" (webhook trigger -> create row in Web Leads). No Airtable token;
+// the webhook URL can only add a row to Web Leads and lives only in the Worker secret AIRTABLE_WEBHOOK_URL.
 // Secrets: AIRTABLE_WEBHOOK_URL, TURNSTILE_SECRET_KEY. Vars: ALLOWED_ORIGINS. Binding: RATE_LIMITER.
 
-const MAX = { name: 120, email: 254, source: 80 };
+const MAX = { name: 120, email: 254 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const json = (body, status = 200) =>
@@ -47,7 +47,7 @@ export async function handleSignup(request, env) {
     name: clean(data.name, MAX.name),
     email: clean(data.email, MAX.email).toLowerCase(),
     newsletter: data.newsletter === true,
-    source: clean(data.source, MAX.source) || 'themoat-next-edition',
+    source: 'themoat-2027-notify', // fixed server-side; the client can't set it
   };
   const errors = [];
   if (!signup.name) errors.push('name');
