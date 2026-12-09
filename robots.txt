@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://themoat.hard2beat.vc/sitemap.xml
